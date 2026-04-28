@@ -1,0 +1,168 @@
+{% extends 'myapp/master/base.html' %}
+
+{% block body %}
+
+<style>
+    body {
+        margin: 0;
+        background: #e0e5ec;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .wrapper {
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 20px;
+    }
+
+    /* TITLE BAR */
+    .title-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+        padding: 0 10px;
+    }
+
+    .title-bar h2 {
+        margin: 0;
+        color: #444;
+        text-shadow: 1px 1px 2px #ffffff, -1px -1px 2px #babecc;
+    }
+
+    /* NEUMORPHIC ADD BUTTON */
+    .add-btn {
+        padding: 10px 20px;
+        background: #e0e5ec;
+        color: #4CAF50; /* Green text for 'Add' */
+        border-radius: 12px;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: bold;
+        box-shadow: 5px 5px 10px #babecc, 
+                    -5px -5px 10px #ffffff;
+        transition: 0.2s;
+    }
+
+    .add-btn:active {
+        box-shadow: inset 3px 3px 6px #babecc, 
+                    inset -3px -3px 6px #ffffff;
+    }
+
+    /* RECESSED CONTAINER FOR TABLE */
+    .category-box {
+        background: #e0e5ec;
+        border-radius: 20px;
+        padding: 15px;
+        box-shadow: inset 8px 8px 16px #babecc, 
+                    inset -8px -8px 16px #ffffff;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th {
+        text-align: left;
+        padding: 15px;
+        color: #555;
+        font-weight: 600;
+        border-bottom: 1px solid #babecc;
+    }
+
+    td {
+        padding: 15px;
+        color: #666;
+        border-bottom: 1px solid rgba(186, 190, 204, 0.3);
+    }
+
+    tr:last-child td {
+        border-bottom: none;
+    }
+
+    /* BUTTONS IN TABLE */
+    .actions a {
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: bold;
+        margin-left: 8px;
+        padding: 6px 12px;
+        border-radius: 8px;
+        display: inline-block;
+        background: #e0e5ec;
+        box-shadow: 3px 3px 6px #babecc, 
+                    -3px -3px 6px #ffffff;
+        transition: 0.2s;
+    }
+
+    .view { color: #0984e3; }
+    .edit { color: #00b894; }
+    .delete { color: #d63031; }
+
+    .actions a:active {
+        box-shadow: inset 2px 2px 4px #babecc, 
+                    inset -2px -2px 4px #ffffff;
+    }
+
+    .empty {
+        text-align: center;
+        padding: 40px;
+        color: #888;
+        font-style: italic;
+    }
+</style>
+
+<div class="wrapper">
+
+    <div class="title-bar">
+        <h2>📂 Categories</h2>
+
+        {% if user.is_superuser %}
+            <a href="{% url 'category_create' %}" class="add-btn">+ Add Category</a>
+        {% endif %}
+    </div>
+
+    <div class="category-box">
+
+        {% if categories %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Category Name</th>
+                        <th style="text-align:right;">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for cat in categories %}
+                        <tr>
+                            <td>{{ cat.name }}</td>
+
+                            <td class="actions" style="text-align:right;">
+
+                                <a href="{% url 'books_by_category' cat.id %}" class="view">View Books</a>
+
+                                {% if user.is_superuser %}
+                                    <a href="{% url 'category_update' cat.id %}" class="edit">Edit</a>
+                                    <a href="{% url 'category_delete' cat.id %}" class="delete">Delete</a>
+                                {% endif %}
+
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+
+        {% else %}
+            <div class="empty">
+                No categories available.
+            </div>
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock body %}

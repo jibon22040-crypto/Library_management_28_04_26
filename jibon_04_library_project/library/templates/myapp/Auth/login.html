@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #e0e5ec;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .container {
+        width: 320px;
+        padding: 40px 30px;
+        border-radius: 20px;
+        background: #e0e5ec;
+        box-shadow: 10px 10px 20px #babecc,
+                    -10px -10px 20px #ffffff;
+        text-align: center;
+    }
+
+    h2 {
+        margin-bottom: 25px;
+        color: #555;
+    }
+
+    form p {
+        margin-bottom: 15px;
+        text-align: left;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        border: none;
+        border-radius: 10px;
+        background: #e0e5ec;
+        box-shadow: inset 5px 5px 10px #babecc,
+                    inset -5px -5px 10px #ffffff;
+        font-size: 14px;
+    }
+
+    input:focus {
+        outline: none;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 10px;
+        border: none;
+        border-radius: 10px;
+        background: #e0e5ec;
+        box-shadow: 5px 5px 10px #babecc,
+                    -5px -5px 10px #ffffff;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    button:active {
+        box-shadow: inset 5px 5px 10px #babecc,
+                    inset -5px -5px 10px #ffffff;
+    }
+
+    .link {
+        margin-top: 15px;
+    }
+
+    .link a {
+        text-decoration: none;
+        color: #666;
+        font-size: 14px;
+    }
+
+    .link a:hover {
+        color: #000;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Login</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Login</button>
+    </form>
+
+    <div class="link">
+        <a href="/">Create new account</a>
+    </div>
+</div>
+
+</body>
+</html>

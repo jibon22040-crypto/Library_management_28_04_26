@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ===== GLOBAL RESET ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            /* The specific grey background required for Neumorphism to work */
+            background-color: #e0e5ec;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #444;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* ===== SCROLLBAR STYLING (Optional but nice) ===== */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #05101f;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #babecc;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a3a7b9;
+        }
+
+        /* ===== CONTAINER FOR CONTENT ===== */
+        .content-wrapper {
+            padding: 20px;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Common Utility: Raised Element */
+        .neumorphic-card {
+            background: #040d19;
+            border-radius: 20px;
+            box-shadow: 10px 10px 20px #babecc, -10px -10px 20px #ffffff;
+        }
+
+        /* Common Utility: Pressed Element */
+        .neumorphic-well {
+            background: #e0e5ec;
+            border-radius: 20px;
+            box-shadow: inset 6px 6px 12px #babecc, inset -6px -6px 12px #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+    {% include "myapp/master/nav.html" %}
+
+    <div class="content-wrapper">
+        {% block body %}
+        {% endblock body %}
+    </div>
+
+    <footer style="text-align: center; padding: 40px; color: #888; font-size: 13px;">
+        &copy; 2026 Library Management System
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,111 @@
+<style>
+/* ===== RESET ===== */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #e0e5ec;
+}
+
+/* ===== NEUMORPHIC NAVBAR ===== */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 0 30px;
+    height: 70px;
+
+    background: #e0e5ec;
+    /* Soft shadow to lift the navbar */
+    box-shadow: 0 4px 10px #babecc;
+}
+
+/* ===== BRAND ===== */
+.brand {
+    color: #0b0101;
+    font-weight: 800;
+    font-size: 20px;
+    letter-spacing: 1px;
+    text-shadow: 1px 1px 1px #ffffff;
+}
+
+/* ===== NAV LINKS (Soft Buttons) ===== */
+.nav-links a, .nav-right a {
+    color: #666;
+    text-decoration: none;
+    margin: 0 10px;
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    background: #e0e5ec;
+    /* Standard raised state */
+    box-shadow: 4px 4px 8px #babecc, 
+                -4px -4px 8px #ffffff;
+    transition: 0.2s ease-in-out;
+}
+
+/* ===== HOVER & ACTIVE (Pressed State) ===== */
+.nav-links a:hover, .nav-right a:hover, .nav-links a.active {
+    box-shadow: inset 3px 3px 6px #babecc, 
+                inset -3px -3px 6px #ffffff;
+    color: #333;
+}
+
+/* Custom Highlight for Active Home */
+.nav-links a.active {
+    color: #6c5ce7; /* Subtle purple hint to match dashboard accents */
+}
+
+/* Specific styling for Logout to make it stand out slightly */
+.btn-logout:hover {
+    color: #d63031 !important;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 850px) {
+    .navbar {
+        flex-direction: column;
+        height: auto;
+        padding: 15px;
+        gap: 15px;
+    }
+
+    .nav-links, .nav-right {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .nav-links a, .nav-right a {
+        margin: 0;
+    }
+}
+</style>
+
+<div class="navbar">
+
+    <div class="brand">📚 Library</div>
+
+    <div class="nav-links">
+        <a href="{% url 'home' %}" class="active">Home</a>
+        <a href="{% url 'book_list' %}">Books</a>
+        <a href="{% url 'category_list' %}">Categories</a>
+    </div>
+
+    <div class="nav-right">
+        {% if user.is_authenticated %}
+            <a href="{% url 'profile' %}">👤 Profile</a>
+            <a href="{% url 'change_password_view' %}">🔒 Password</a>
+            <a href="{% url 'logout' %}" class="btn-logout">🚪 Logout</a>
+        {% else %}
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'register' %}">Register</a>
+        {% endif %}
+    </div>
+
+</div>

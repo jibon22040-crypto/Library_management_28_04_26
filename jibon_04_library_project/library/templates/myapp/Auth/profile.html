@@ -1,0 +1,196 @@
+{% extends 'myapp/master/base.html' %}
+
+{% block body %}
+
+<style>
+    body {
+        margin: 0;
+        background: #e0e5ec;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .wrapper {
+        display: flex;
+        justify-content: center;
+        min-height: 100vh;
+        padding: 40px 20px;
+    }
+
+    .main {
+        width: 100%;
+        max-width: 850px;
+    }
+
+    /* NEUMORPHIC TOP BOX */
+    .profile-header-card {
+        background: #e0e5ec;
+        padding: 40px;
+        border-radius: 30px;
+        box-shadow: 10px 10px 20px #babecc, 
+                    -10px -10px 20px #ffffff;
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        margin-bottom: 40px;
+        position: relative;
+    }
+
+    /* PHOTO AREA */
+    .profile-img-container {
+        width: 130px;
+        height: 130px;
+        border-radius: 50%;
+        background: #e0e5ec;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 6px 6px 12px #babecc, 
+                    -6px -6px 12px #ffffff;
+        padding: 8px;
+    }
+
+    .profile-img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+        box-shadow: inset 4px 4px 8px #babecc, 
+                    inset -4px -4px 8px #ffffff;
+    }
+
+    .no-img {
+        font-size: 12px;
+        color: #888;
+        font-weight: bold;
+    }
+
+    /* TEXT AREA */
+    .profile-info h3 {
+        margin: 0;
+        font-size: 28px;
+        color: #444;
+        text-shadow: 1px 1px 1px #ffffff;
+    }
+
+    .profile-info p {
+        margin: 5px 0;
+        color: #777;
+        font-size: 15px;
+    }
+
+    /* EDIT BUTTON */
+    .edit-btn {
+        position: absolute;
+        top: 30px;
+        right: 30px;
+        padding: 10px 20px;
+        background: #e0e5ec;
+        border-radius: 12px;
+        text-decoration: none;
+        color: #666;
+        font-weight: bold;
+        font-size: 14px;
+        box-shadow: 5px 5px 10px #babecc, 
+                    -5px -5px 10px #ffffff;
+        transition: 0.3s;
+    }
+
+    .edit-btn:active {
+        box-shadow: inset 3px 3px 6px #babecc, 
+                    inset -3px -3px 6px #ffffff;
+        transform: scale(0.98);
+    }
+
+    /* INFO GRID - RECESSED DESIGN */
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 25px;
+    }
+
+    .info-box {
+        background: #e0e5ec;
+        padding: 25px;
+        border-radius: 20px;
+        box-shadow: inset 6px 6px 12px #babecc, 
+                    inset -6px -6px 12px #ffffff;
+    }
+
+    .info-box span {
+        display: block;
+        font-size: 12px;
+        color: #888;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 8px;
+        font-weight: bold;
+    }
+
+    .info-box strong {
+        font-size: 16px;
+        color: #555;
+        display: block;
+    }
+
+    @media (max-width: 600px) {
+        .profile-header-card {
+            flex-direction: column;
+            text-align: center;
+            padding-top: 60px;
+        }
+        .edit-btn {
+            top: 15px;
+            right: 50%;
+            transform: translateX(50%);
+        }
+    }
+
+</style>
+
+<div class="wrapper">
+
+    <div class="main">
+
+        <div class="profile-header-card">
+
+            <div class="profile-img-container">
+                {% if profile.profile_pic %}
+                    <img src="{{ profile.profile_pic.url }}" class="profile-img">
+                {% else %}
+                    <div class="no-img">NO IMAGE</div>
+                {% endif %}
+            </div>
+
+            <div class="profile-info">
+                <h3>{{ request.user.username }}</h3>
+                <p>{{ request.user.email }}</p>
+            </div>
+
+            <a href="/edit-profile/" class="edit-btn">Edit Profile</a>
+
+        </div>
+
+        <div class="info-grid">
+
+            <div class="info-box">
+                <span>Full Name</span>
+                <strong>{{ profile.full_name|default:"Not set" }}</strong>
+            </div>
+
+            <div class="info-box">
+                <span>Phone Number</span>
+                <strong>{{ profile.phone|default:"Not set" }}</strong>
+            </div>
+
+            <div class="info-box">
+                <span>Delivery Address</span>
+                <strong>{{ profile.address|default:"Not set" }}</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock body %}

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>{{ Title }}</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #e0e5ec;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 420px;
+        padding: 40px 30px;
+        border-radius: 20px;
+        background: #e0e5ec;
+        box-shadow: 10px 10px 20px #babecc,
+                    -10px -10px 20px #ffffff;
+        text-align: center;
+    }
+
+    h2 {
+        margin-bottom: 30px;
+        color: #555;
+        text-shadow: 1px 1px 2px #ffffff;
+    }
+
+    form p {
+        margin-bottom: 20px;
+        text-align: left;
+        color: #666;
+        font-size: 14px;
+    }
+
+    /* Target Django's auto-generated inputs, textareas, and selects */
+    input, textarea, select {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 10px;
+        background: #e0e5ec;
+        box-shadow: inset 4px 4px 8px #babecc,
+                    inset -4px -4px 8px #ffffff;
+        font-size: 14px;
+        color: #444;
+        box-sizing: border-box;
+        margin-top: 8px;
+    }
+
+    input:focus, textarea:focus, select:focus {
+        outline: none;
+        box-shadow: inset 2px 2px 4px #babecc,
+                    inset -2px -2px 4px #ffffff;
+    }
+
+    /* Styling for the file upload field specifically */
+    input[type="file"] {
+        box-shadow: none;
+        padding: 10px 0;
+        background: transparent;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 15px;
+        border: none;
+        border-radius: 10px;
+        background: #e0e5ec;
+        box-shadow: 5px 5px 10px #babecc,
+                    -5px -5px 10px #ffffff;
+        font-weight: bold;
+        color: #555;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.2s ease;
+    }
+
+    button:hover {
+        color: #333;
+    }
+
+    button:active {
+        box-shadow: inset 5px 5px 10px #babecc,
+                    inset -5px -5px 10px #ffffff;
+        transform: scale(0.99);
+    }
+
+    /* Back link style */
+    .back-link {
+        margin-top: 25px;
+        display: block;
+        text-decoration: none;
+        color: #888;
+        font-size: 13px;
+    }
+
+    .back-link:hover {
+        color: #555;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>{{ Title }}</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">{{ submit_btn }}</button>
+    </form>
+
+    <a href="javascript:history.back()" class="back-link">← Cancel and Go Back</a>
+</div>
+
+</body>
+</html>

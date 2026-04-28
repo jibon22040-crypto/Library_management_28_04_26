@@ -1,0 +1,123 @@
+{% extends 'myapp/master/base.html' %}
+
+{% block body %}
+
+<style>
+    body {
+        margin: 0;
+        background: #e0e5ec;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .page {
+        max-width: 800px;
+        margin: 40px auto;
+        padding: 40px 30px;
+        border-radius: 20px;
+        background: #e0e5ec;
+        box-shadow: 10px 10px 20px #babecc,
+                    -10px -10px 20px #ffffff;
+    }
+
+    h2 {
+        margin-bottom: 25px;
+        color: #555;
+        text-align: center;
+    }
+
+    /* Neumorphic Back Button */
+    .btn-back {
+        display: inline-block;
+        text-decoration: none;
+        padding: 10px 20px;
+        margin-bottom: 25px;
+        border-radius: 10px;
+        background: #e0e5ec;
+        box-shadow: 5px 5px 10px #babecc,
+                    -5px -5px 10px #ffffff;
+        color: #666;
+        font-weight: bold;
+        font-size: 14px;
+        transition: 0.2s;
+    }
+
+    .btn-back:active {
+        box-shadow: inset 3px 3px 6px #babecc,
+                    inset -3px -3px 6px #ffffff;
+    }
+
+    /* Grid for Books */
+    .book-list {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    /* Recessed Book Card */
+    .book-item {
+        padding: 20px;
+        border-radius: 15px;
+        background: #e0e5ec;
+        box-shadow: inset 5px 5px 10px #babecc,
+                    inset -5px -5px 10px #ffffff;
+        transition: 0.3s;
+    }
+
+    .book-title {
+        font-weight: 600;
+        font-size: 18px;
+        color: #444;
+    }
+
+    .book-author {
+        font-size: 14px;
+        color: #777;
+        margin-top: 5px;
+    }
+
+    /* Soft Badge */
+    .badge {
+        display: inline-block;
+        margin-top: 10px;
+        padding: 4px 12px;
+        font-size: 12px;
+        background: #e0e5ec;
+        box-shadow: 3px 3px 6px #babecc,
+                    -3px -3px 6px #ffffff;
+        color: #555;
+        border-radius: 20px;
+    }
+
+    .empty {
+        text-align: center;
+        color: #888;
+        padding: 40px;
+        font-style: italic;
+    }
+</style>
+
+<div class="page">
+
+    <a href="{% url 'category_list' %}" class="btn-back">← Back to Categories</a>
+
+    <h2>📚 Books in "{{ category.name }}"</h2>
+
+    {% if books %}
+        <div class="book-list">
+            {% for book in books %}
+                <div class="book-item">
+                    <div class="book-title">{{ book.title }}</div>
+                    <div class="book-author">by {{ book.author }}</div>
+                    <span class="badge">Book</span>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty">
+            No books found in this category.
+        </div>
+    {% endif %}
+
+</div>
+
+{% endblock body %}

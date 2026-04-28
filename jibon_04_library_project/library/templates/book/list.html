@@ -1,0 +1,200 @@
+{% extends 'myapp/master/base.html' %}
+
+{% block body %}
+
+<style>
+    body {
+        margin: 0;
+        background: #e0e5ec;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .container {
+        max-width: 1000px;
+        margin: auto;
+        padding: 40px 20px;
+    }
+
+    /* NEUMORPHIC HEADER */
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 40px;
+        padding: 0 10px;
+    }
+
+    .header h2 {
+        margin: 0;
+        color: #444;
+        text-shadow: 1px 1px 2px #ffffff, -1px -1px 2px #babecc;
+    }
+
+    /* NEUMORPHIC ADD BUTTON */
+    .btn-add {
+        background: #e0e5ec;
+        color: #2e7d32;
+        padding: 12px 20px;
+        border-radius: 12px;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: bold;
+        box-shadow: 5px 5px 10px #babecc, 
+                    -5px -5px 10px #ffffff;
+        transition: 0.3s;
+    }
+
+    .btn-add:active {
+        box-shadow: inset 3px 3px 6px #babecc, 
+                    inset -3px -3px 6px #ffffff;
+    }
+
+    /* GRID LAYOUT */
+    .book-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 30px;
+    }
+
+    /* RAISED BOOK CARD */
+    .book-card {
+        background: #e0e5ec;
+        border-radius: 20px;
+        padding: 20px;
+        box-shadow: 9px 9px 16px #babecc, 
+                    -9px -9px 16px #ffffff;
+        transition: 0.3s ease;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .book-card:hover {
+        transform: translateY(-5px);
+    }
+
+    /* INSET BOOK COVER */
+    .book-cover-container {
+        width: 100%;
+        height: 200px;
+        border-radius: 15px;
+        background: #e0e5ec;
+        box-shadow: inset 6px 6px 12px #babecc, 
+                    inset -6px -6px 12px #ffffff;
+        padding: 10px;
+        margin-bottom: 15px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    .book-cover {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 10px;
+    }
+
+    .book-title {
+        font-size: 18px;
+        font-weight: bold;
+        color: #444;
+        margin: 5px 0;
+    }
+
+    .book-info {
+        font-size: 14px;
+        color: #777;
+        margin-bottom: 15px;
+        line-height: 1.6;
+    }
+
+    /* ACTION BUTTONS */
+    .actions {
+        display: flex;
+        gap: 10px;
+        margin-top: auto;
+    }
+
+    .btn {
+        flex: 1;
+        text-align: center;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: bold;
+        padding: 8px;
+        border-radius: 8px;
+        background: #e0e5ec;
+        box-shadow: 3px 3px 6px #babecc, 
+                    -3px -3px 6px #ffffff;
+        transition: 0.2s;
+    }
+
+    .btn-edit { color: #f39c12; }
+    .btn-delete { color: #e74c3c; }
+
+    .btn:active {
+        box-shadow: inset 2px 2px 4px #babecc, 
+                    inset -2px -2px 4px #ffffff;
+    }
+
+    .empty {
+        text-align: center;
+        color: #888;
+        margin-top: 60px;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: inset 8px 8px 16px #babecc, 
+                    inset -8px -8px 16px #ffffff;
+    }
+</style>
+
+<div class="container">
+
+    <div class="header">
+        <h2>📚 Book Collection</h2>
+
+        {% if user.is_superuser %}
+            <a href="{% url 'book_create' %}" class="btn-add">➕ Add Book</a>
+        {% endif %}
+    </div>
+
+    {% if books %}
+        <div class="book-grid">
+            {% for book in books %}
+                <div class="book-card">
+
+                    <div class="book-cover-container">
+                        {% if book.cover %}
+                            <img src="{{ book.cover.url }}" class="book-cover">
+                        {% else %}
+                            <span style="font-size: 40px; opacity: 0.3;">📖</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="book-title">{{ book.title }}</div>
+
+                    <div class="book-info">
+                        👤 {{ book.author }} <br>
+                        📂 {{ book.category.name }}
+                    </div>
+
+                    {% if user.is_superuser %}
+                    <div class="actions">
+                        <a href="{% url 'book_update' book.id %}" class="btn btn-edit">✏ Edit</a>
+                        <a href="{% url 'book_delete' book.id %}" class="btn btn-delete">🗑 Delete</a>
+                    </div>
+                    {% endif %}
+
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty">
+            📭 No books found. Start by adding one!
+        </div>
+    {% endif %}
+
+</div>
+
+{% endblock body %}
